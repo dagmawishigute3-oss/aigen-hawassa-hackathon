@@ -366,6 +366,90 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Supporters & Sponsors Section (Above the Fold) */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-200 font-mono">
+                Backed &amp; Supported By
+              </h2>
+            </div>
+            <span className="text-[11px] text-zinc-500 font-mono">Official Partners</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <a
+              href="https://livery.site"
+              target="_blank"
+              rel="noreferrer"
+              className="group border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-2 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/supporters/livery.svg" alt="Livery logo" className="w-full h-full object-contain" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
+                    Livery
+                  </h3>
+                  <span className="text-[10px] text-zinc-500 group-hover:text-zinc-300 font-mono shrink-0">↗</span>
+                </div>
+                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
+                  Design kits for AI coding agents.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="https://scholarxiv.com"
+              target="_blank"
+              rel="noreferrer"
+              className="group border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-1.5 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/supporters/scholarxiv.png" alt="ScholarXIV logo" className="w-full h-full object-contain invert" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
+                    ScholarXIV
+                  </h3>
+                  <span className="text-[10px] text-zinc-500 group-hover:text-zinc-300 font-mono shrink-0">↗</span>
+                </div>
+                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
+                  AI-powered research paper explorer.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="https://negusconsultants.com"
+              target="_blank"
+              rel="noreferrer"
+              className="group border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-1.5 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/supporters/negus.png" alt="Negus Consultants logo" className="w-full h-full object-contain" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
+                    Negus Consultants
+                  </h3>
+                  <span className="text-[10px] text-zinc-500 group-hover:text-zinc-300 font-mono shrink-0">↗</span>
+                </div>
+                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
+                  Global scholarships &amp; study-abroad guidance.
+                </p>
+              </div>
+            </a>
+          </div>
+        </section>
+
         {/* Countdown Timer */}
         <section className="border border-zinc-800/80 bg-zinc-900/40 p-5 sm:p-6 rounded-xl space-y-4">
           <div className="flex justify-between items-center text-xs text-zinc-400">
@@ -611,84 +695,6 @@ export default function Home() {
               ))}
             </div>
           )}
-        </section>
-
-        {/* Supporters Section */}
-        <section className="space-y-6 pt-2">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 pb-3 border-b border-zinc-800/80">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <h2 className="text-base font-semibold text-white">Supporters</h2>
-              </div>
-              <p className="text-xs text-zinc-400 mt-1">
-                Platforms and tools supporting the 2026 AIGen Hackathon.
-              </p>
-            </div>
-            <span className="text-[11px] text-zinc-500 font-mono">
-              Official Supporters
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <a
-              href="https://livery.site"
-              target="_blank"
-              rel="noreferrer"
-              className="group border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-5 rounded-xl transition-all duration-300 flex items-center gap-4"
-            >
-              <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-2.5 shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/supporters/livery.svg"
-                  alt="Livery logo"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors">
-                    Livery
-                  </h3>
-                  <span className="text-[11px] text-zinc-500 group-hover:text-zinc-300 font-mono">
-                    livery.site ↗
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-400 mt-1 line-clamp-2">
-                  Turn any website into an installable design system and design kit for AI coding agents.
-                </p>
-              </div>
-            </a>
-
-            <a
-              href="https://scholarxiv.com"
-              target="_blank"
-              rel="noreferrer"
-              className="group border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-5 rounded-xl transition-all duration-300 flex items-center gap-4"
-            >
-              <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-2 shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/supporters/scholarxiv.png"
-                  alt="ScholarXIV logo"
-                  className="w-full h-full object-contain invert"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors">
-                    ScholarXIV
-                  </h3>
-                  <span className="text-[11px] text-zinc-500 group-hover:text-zinc-300 font-mono">
-                    scholarxiv.com ↗
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-400 mt-1 line-clamp-2">
-                  AI-powered academic research paper explorer with grounded citations and interactive sandboxes.
-                </p>
-              </div>
-            </a>
-          </div>
         </section>
 
         {/* Organizers & Collaborators Section */}
