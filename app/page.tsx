@@ -42,6 +42,8 @@ export default function Home() {
   const [loadingAnnouncements, setLoadingAnnouncements] = useState(true)
   const [submissionCount, setSubmissionCount] = useState<number>(0)
   const [activeFaq, setActiveFaq] = useState<number | null>(null)
+  const [activeGuideline, setActiveGuideline] = useState<number>(0)
+  const [activeSprintDay, setActiveSprintDay] = useState<number>(0)
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>(DEFAULT_ORGANIZERS)
 
   // Countdown timer to deadline
@@ -402,45 +404,67 @@ export default function Home() {
           )}
         </section>
 
-        {/* Hackathon Deliverables / Guidelines */}
+        {/* Interactive Guidelines & Format Explorer */}
         <section className="space-y-4">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <h2 className="text-base font-semibold text-white">Guidelines &amp; Requirements</h2>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <h2 className="text-base font-semibold text-white">How It Works</h2>
+            </div>
+            <span className="text-[11px] text-zinc-500 font-mono">Click to explore</span>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
-            <div className="border border-zinc-800/80 bg-zinc-950/70 p-5 rounded-xl space-y-2 hover:border-zinc-700/80 transition-colors">
-              <span className="text-[11px] font-mono text-emerald-400">01 • Format</span>
-              <h3 className="font-medium text-white text-sm">Individual Competition</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Contestants register and compete individually. Each builder designs, creates, and submits their own independent software solution.
-              </p>
-            </div>
 
-            <div className="border border-zinc-800/80 bg-zinc-950/70 p-5 rounded-xl space-y-2 hover:border-zinc-700/80 transition-colors">
-              <span className="text-[11px] font-mono text-emerald-400">02 • Timeline</span>
-              <h3 className="font-medium text-white text-sm">5 Days Online</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Participants have 5 full days to ideate, code, test, and deploy functional prototypes from home or school across Hawassa.
-              </p>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+            {[
+              { tag: '01', title: 'Solo Format', sub: 'Individual builders' },
+              { tag: '02', title: '5-Day Sprint', sub: '100% online' },
+              { tag: '03', title: 'AI-First', sub: 'Any AI tool allowed' },
+              { tag: '04', title: 'Local Impact', sub: 'Solve real problems' },
+            ].map((item, idx) => (
+              <button
+                key={item.tag}
+                type="button"
+                onClick={() => setActiveGuideline(idx)}
+                className={`text-left p-4 rounded-xl border transition-all duration-200 ${
+                  activeGuideline === idx
+                    ? 'border-emerald-500/60 bg-emerald-950/20 shadow-md shadow-emerald-500/5 -translate-y-0.5'
+                    : 'border-zinc-800/80 bg-zinc-950/60 hover:border-zinc-700'
+                }`}
+              >
+                <span className={`text-[10px] font-mono ${activeGuideline === idx ? 'text-emerald-400' : 'text-zinc-500'}`}>
+                  {item.tag}
+                </span>
+                <div className="font-semibold text-white text-sm mt-0.5">{item.title}</div>
+                <div className="text-[11px] text-zinc-400">{item.sub}</div>
+              </button>
+            ))}
+          </div>
 
-            <div className="border border-zinc-800/80 bg-zinc-950/70 p-5 rounded-xl space-y-2 hover:border-zinc-700/80 transition-colors">
-              <span className="text-[11px] font-mono text-emerald-400">03 • Open AI Tools</span>
-              <h3 className="font-medium text-white text-sm">AI Augmentation</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Use any modern AI assistant (Gemini, Claude, Cursor, ChatGPT, v0) to accelerate coding. Document your key prompts in your submission.
+          <div className="border border-zinc-800/80 bg-zinc-950/80 p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">
+                {[
+                  '01 • Individual Competition',
+                  '02 • 5-Day Online Timeline',
+                  '03 • Open AI Augmentation',
+                  '04 • Community Relevance',
+                ][activeGuideline]}
+              </span>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-2xl">
+                {[
+                  'Compete solo — create your own account, build your prototype independently, and submit under your name.',
+                  '5 full days to ideate, code, test, and deploy from anywhere. Edit your submission anytime until the deadline.',
+                  'Use Gemini, Claude, Cursor, ChatGPT, or v0 to build faster. Share your 5-day prompt journey when submitting.',
+                  'Build for Hawassa: agriculture, education, health clinic tools, fintech, or local commerce.',
+                ][activeGuideline]}
               </p>
             </div>
-
-            <div className="border border-zinc-800/80 bg-zinc-950/70 p-5 rounded-xl space-y-2 hover:border-zinc-700/80 transition-colors">
-              <span className="text-[11px] font-mono text-emerald-400">04 • Relevance</span>
-              <h3 className="font-medium text-white text-sm">Community Problem</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Focus on real-world local challenges in Hawassa: agriculture, high school learning, health clinic tools, or regional commerce.
-              </p>
-            </div>
+            <Link
+              href="/submit"
+              className="shrink-0 bg-zinc-100 hover:bg-white text-zinc-950 px-4 py-2 rounded-md text-xs font-medium transition-colors text-center"
+            >
+              Submit Project →
+            </Link>
           </div>
         </section>
 
