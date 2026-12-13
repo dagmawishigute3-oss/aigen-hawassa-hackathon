@@ -378,7 +378,7 @@ export default function Home() {
             <span className="text-[11px] text-zinc-500 font-mono">Official Partners</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <a
               href="https://negusconsultants.com"
               target="_blank"
@@ -401,6 +401,25 @@ export default function Home() {
                 </p>
               </div>
             </a>
+
+            <div
+              className="group border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden flex items-center justify-center shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/supporters/siltawi.jpg" alt="Siltawi logo" className="w-full h-full object-cover" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
+                    Siltawi
+                  </h3>
+                </div>
+                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
+                  Official community supporter.
+                </p>
+              </div>
+            </div>
 
             <a
               href="https://livery.site"
