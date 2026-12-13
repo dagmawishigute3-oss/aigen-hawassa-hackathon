@@ -380,6 +380,29 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <a
+              href="https://negusconsultants.com"
+              target="_blank"
+              rel="noreferrer"
+              className="group border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-1.5 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/supporters/negus.png" alt="Negus Consultants logo" className="w-full h-full object-contain" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
+                    Negus Consultants
+                  </h3>
+                  <span className="text-[10px] text-zinc-500 group-hover:text-zinc-300 font-mono shrink-0">↗</span>
+                </div>
+                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
+                  Global scholarships &amp; study-abroad guidance.
+                </p>
+              </div>
+            </a>
+
+            <a
               href="https://livery.site"
               target="_blank"
               rel="noreferrer"
@@ -421,29 +444,6 @@ export default function Home() {
                 </div>
                 <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
                   AI-powered research paper explorer.
-                </p>
-              </div>
-            </a>
-
-            <a
-              href="https://negusconsultants.com"
-              target="_blank"
-              rel="noreferrer"
-              className="group border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 flex items-center gap-3.5"
-            >
-              <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-1.5 shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/supporters/negus.png" alt="Negus Consultants logo" className="w-full h-full object-contain" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-1">
-                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
-                    Negus Consultants
-                  </h3>
-                  <span className="text-[10px] text-zinc-500 group-hover:text-zinc-300 font-mono shrink-0">↗</span>
-                </div>
-                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
-                  Global scholarships &amp; study-abroad guidance.
                 </p>
               </div>
             </a>
