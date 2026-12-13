@@ -60,7 +60,7 @@ export default function SubmitPage() {
     async function initPage() {
       const { data: { session } } = await supabase.auth.getSession()
       if (!session) {
-        router.push('/auth')
+        setLoading(false)
         return
       }
 
@@ -205,6 +205,43 @@ export default function SubmitPage() {
     return (
       <main className="min-h-screen bg-black text-zinc-400 p-12 text-sm flex items-center justify-center">
         <div>Loading your session...</div>
+      </main>
+    )
+  }
+
+  if (!user) {
+    return (
+      <main className="min-h-screen bg-[#050507] text-zinc-100 antialiased py-16 px-6 flex items-center justify-center">
+        <div className="max-w-md w-full border border-zinc-800 bg-zinc-950/90 p-7 rounded-2xl shadow-2xl space-y-5 text-center">
+          <div className="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto text-xl">
+            🔐
+          </div>
+          <div className="space-y-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
+              Registration Required
+            </span>
+            <h1 className="text-xl font-bold text-white">
+              Register before starting your submission
+            </h1>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Create your solo builder account or sign in first. Once registered, you can submit your project and edit it anytime until the deadline.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <Link
+              href="/auth"
+              className="flex-1 bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-semibold py-2.5 px-4 rounded-lg text-xs transition-colors"
+            >
+              Register / Sign In →
+            </Link>
+            <Link
+              href="/"
+              className="flex-1 border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 font-medium py-2.5 px-4 rounded-lg text-xs transition-colors"
+            >
+              Back to Home
+            </Link>
+          </div>
+        </div>
       </main>
     )
   }
