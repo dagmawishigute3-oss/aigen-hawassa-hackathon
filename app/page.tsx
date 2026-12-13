@@ -238,11 +238,13 @@ export default function Home() {
   ]
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 antialiased py-12 px-4 sm:px-6 md:px-8">
-      <div className="max-w-4xl mx-auto space-y-16">
+    <main className="relative min-h-screen bg-[#09090b] text-zinc-100 antialiased py-12 px-4 sm:px-6 md:px-8 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-30 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_75%)]" />
+      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[36rem] rounded-full bg-emerald-500/10 blur-3xl" />
+      <div className="relative max-w-4xl mx-auto space-y-16">
         
         {/* Hero Section */}
-        <section className="space-y-6 pt-4">
+        <section className="space-y-6 pt-4 animate-fade-up">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -500,7 +502,7 @@ export default function Home() {
               href="https://livery.site"
               target="_blank"
               rel="noreferrer"
-              className="group border border-zinc-800/80 bg-zinc-950/60 hover:border-emerald-500/40 p-5 rounded-xl transition-colors flex items-center gap-4"
+              className="group border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-5 rounded-xl transition-all duration-300 flex items-center gap-4"
             >
               <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-2.5 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -529,7 +531,7 @@ export default function Home() {
               href="https://scholarxiv.com"
               target="_blank"
               rel="noreferrer"
-              className="group border border-zinc-800/80 bg-zinc-950/60 hover:border-emerald-500/40 p-5 rounded-xl transition-colors flex items-center gap-4"
+              className="group border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-5 rounded-xl transition-all duration-300 flex items-center gap-4"
             >
               <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-2 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -584,7 +586,7 @@ export default function Home() {
               return (
                 <div
                   key={member.id || idx}
-                  className="border border-zinc-800/80 bg-zinc-950/60 hover:border-emerald-500/40 p-4 rounded-xl transition-colors space-y-2.5 flex flex-col justify-between"
+                  className="border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-sm hover:border-emerald-500/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 space-y-2.5 flex flex-col justify-between"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-full bg-emerald-950/60 border border-emerald-600/40 text-emerald-400 font-semibold text-xs flex items-center justify-center shrink-0">
