@@ -262,35 +262,56 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="space-y-3">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white leading-[1.15]">
-              Building community software with modern AI.
+          <div className="space-y-4">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08] bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
+              Build real software.{' '}
+              <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+                Powered by AI.
+              </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed font-normal">
-              Organized by the <strong className="text-zinc-200 font-medium">AI Generation Club</strong>. A fully online 5-day hackathon for student innovators in Hawassa to compete individually, design, and deploy software solutions for local challenges using AI tools.
+            <p className="text-sm sm:text-base text-zinc-400 max-w-xl leading-relaxed">
+              A 5-day solo online hackathon by <strong className="text-zinc-200 font-medium">AI Generation Club</strong>. Ship a working prototype for Hawassa.
             </p>
           </div>
           
-          <div className="pt-1 flex flex-wrap gap-2.5 text-xs sm:text-sm">
+          <div className="pt-1 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
             <Link 
               href="/submit" 
-              className="bg-zinc-100 hover:bg-white text-zinc-950 px-4 sm:px-5 py-2.5 rounded-md font-medium transition-all shadow-xs"
+              className="bg-emerald-400 hover:bg-emerald-300 text-zinc-950 px-5 py-2.5 rounded-lg font-semibold transition-all shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5"
             >
-              Submit Project
+              Submit Project →
             </Link>
             <Link 
               href="/submissions" 
-              className="border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-850 text-zinc-300 px-4 sm:px-5 py-2.5 rounded-md font-medium transition-colors"
+              className="border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800/80 hover:border-zinc-700 text-zinc-200 px-4 py-2.5 rounded-lg font-medium transition-all"
             >
-              View Projects ({submissionCount})
+              Explore Projects ({submissionCount})
             </Link>
             <Link 
               href="/announcements" 
-              className="border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-850 text-zinc-300 px-4 sm:px-5 py-2.5 rounded-md font-medium transition-colors"
+              className="border border-zinc-800/80 bg-zinc-950/60 hover:bg-zinc-900 text-zinc-400 hover:text-zinc-200 px-4 py-2.5 rounded-lg font-medium transition-all"
             >
-              Announcements
+              Updates
             </Link>
+          </div>
+
+          {/* Bento Quick-Stats Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+            {[
+              { label: 'Duration', value: '5 Days' },
+              { label: 'Format', value: 'Solo Builder' },
+              { label: 'Venue', value: '100% Online' },
+              { label: 'Submissions', value: `${submissionCount} Live` },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-sm px-4 py-3 rounded-xl flex flex-col justify-between"
+              >
+                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{stat.label}</span>
+                <span className="text-sm font-semibold text-white mt-0.5">{stat.value}</span>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -483,11 +504,48 @@ export default function Home() {
               Loading schedule...
             </div>
           ) : schedule.length === 0 ? (
-            <div className="p-6 border border-zinc-850 bg-zinc-950/60 rounded-xl text-center space-y-1">
-              <span className="text-sm font-medium text-zinc-300">Schedule In Development</span>
-              <p className="text-xs text-zinc-500">
-                Detailed timeline for kickoff, workshops, and final pitches will be published once announced by the organizers.
-              </p>
+            <div className="space-y-3">
+              <div className="grid grid-cols-5 gap-2">
+                {[
+                  { day: 'Day 1', label: 'Ideate' },
+                  { day: 'Day 2', label: 'Prototype' },
+                  { day: 'Day 3', label: 'AI Build' },
+                  { day: 'Day 4', label: 'Polish' },
+                  { day: 'Day 5', label: 'Ship' },
+                ].map((d, idx) => (
+                  <button
+                    key={d.day}
+                    type="button"
+                    onClick={() => setActiveSprintDay(idx)}
+                    className={`py-2.5 px-2 rounded-xl border text-center transition-all duration-200 ${
+                      activeSprintDay === idx
+                        ? 'border-emerald-500/60 bg-emerald-950/30 text-white -translate-y-0.5 shadow-sm shadow-emerald-500/10'
+                        : 'border-zinc-800/80 bg-zinc-950/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                    }`}
+                  >
+                    <span className={`text-[10px] font-mono block ${activeSprintDay === idx ? 'text-emerald-400' : 'text-zinc-500'}`}>
+                      {d.day}
+                    </span>
+                    <span className="text-xs font-semibold block mt-0.5">{d.label}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="border border-zinc-800/80 bg-zinc-950/80 p-4 rounded-xl flex items-center justify-between gap-4 text-xs">
+                <div>
+                  <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">
+                    5-Day Sprint • Day {activeSprintDay + 1}
+                  </span>
+                  <p className="text-zinc-300 mt-1">
+                    {[
+                      'Pick a real Hawassa problem, scope your MVP, and log your Day 1 AI prompts.',
+                      'Design your core UI & data flow. Connect your stack and start rapid prototyping.',
+                      'Accelerate full-stack features with Gemini, Claude, Cursor, or v0.',
+                      'Test edge cases, deploy your live demo URL, and refine your README.',
+                      'Finalize your 5-day prompt summary and submit before the countdown hits zero.',
+                    ][activeSprintDay]}
+                  </p>
+                </div>
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
