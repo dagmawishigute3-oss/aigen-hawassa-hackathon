@@ -44,7 +44,15 @@ export default function Home() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null)
   const [activeGuideline, setActiveGuideline] = useState<number>(0)
   const [activeSprintDay, setActiveSprintDay] = useState<number>(0)
+  const [sparkIndex, setSparkIndex] = useState<number>(0)
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>(DEFAULT_ORGANIZERS)
+
+  const projectSparks = [
+    'AI Amharic/Sidama voice assistant for local clinics',
+    'Smart Lake Hawassa water & agri-sensor dashboard',
+    'AI study copilot for Ethiopian high schoolers',
+    'Instant receipt & inventory tracker for local shops',
+  ]
 
   // Countdown timer to deadline
   const [deadlineDate, setDeadlineDate] = useState<string | null>(null)
@@ -240,10 +248,33 @@ export default function Home() {
   ]
 
   return (
-    <main className="relative min-h-screen bg-[#09090b] text-zinc-100 antialiased py-12 px-4 sm:px-6 md:px-8 overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-30 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_75%)]" />
-      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[36rem] rounded-full bg-emerald-500/10 blur-3xl" />
-      <div className="relative max-w-4xl mx-auto space-y-16">
+    <main className="relative min-h-screen bg-[#050507] text-zinc-100 antialiased pb-16 overflow-hidden">
+      {/* Live Ticker Bar */}
+      <div className="border-b border-emerald-500/20 bg-emerald-950/20 backdrop-blur-md overflow-hidden py-2">
+        <div className="animate-marquee flex items-center gap-8 text-[11px] font-mono uppercase tracking-widest text-emerald-300/90">
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="flex items-center gap-8 shrink-0">
+              <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" /> AIGEN HACKATHON 2026</span>
+              <span className="text-zinc-600">•</span>
+              <span>5-DAY ONLINE SPRINT</span>
+              <span className="text-zinc-600">•</span>
+              <span>SOLO BUILDERS</span>
+              <span className="text-zinc-600">•</span>
+              <span>HAWASSA, ETHIOPIA</span>
+              <span className="text-zinc-600">•</span>
+              <span>POWERED BY AI GENERATION CLUB</span>
+              <span className="text-zinc-600">•</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Dual Ambient Glow + Dot Grid */}
+      <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-35 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]" />
+      <div className="pointer-events-none absolute -top-24 left-1/3 -translate-x-1/2 h-96 w-[38rem] rounded-full bg-emerald-500/15 blur-[110px]" />
+      <div className="pointer-events-none absolute top-12 right-1/4 h-72 w-[28rem] rounded-full bg-cyan-500/10 blur-[110px]" />
+
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-10 space-y-16">
         
         {/* Hero Section */}
         <section className="space-y-6 pt-4 animate-fade-up">
@@ -294,6 +325,26 @@ export default function Home() {
             >
               Updates
             </Link>
+            <button
+              type="button"
+              onClick={() => setSparkIndex((prev) => (prev + 1) % projectSparks.length)}
+              className="border border-cyan-500/30 bg-cyan-950/20 hover:bg-cyan-950/40 text-cyan-300 px-4 py-2.5 rounded-lg font-mono text-xs transition-all"
+            >
+              ⚡ Spark Idea
+            </button>
+          </div>
+
+          <div className="border border-cyan-500/20 bg-zinc-950/70 backdrop-blur-sm px-4 py-2.5 rounded-xl flex items-center justify-between gap-3 text-xs">
+            <span className="text-zinc-400">
+              <strong className="text-cyan-300 font-mono">IDEA SPARK:</strong> {projectSparks[sparkIndex]}
+            </span>
+            <button
+              type="button"
+              onClick={() => setSparkIndex((prev) => (prev + 1) % projectSparks.length)}
+              className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 shrink-0"
+            >
+              Next →
+            </button>
           </div>
 
           {/* Bento Quick-Stats Bar */}
