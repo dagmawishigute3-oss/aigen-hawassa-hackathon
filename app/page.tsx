@@ -752,6 +752,62 @@ export default function Home() {
           )}
         </section>
 
+        {/* Judges Panel Section */}
+        <section className="space-y-6 pt-2">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 pb-3 border-b border-zinc-800/80">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                <h2 className="text-base font-semibold text-white">Judges Panel</h2>
+              </div>
+              <p className="text-xs text-zinc-400 mt-1">
+                Evaluating projects across innovation, AI integration, execution, and impact.
+              </p>
+            </div>
+            <span className="text-[11px] text-zinc-500 font-mono">
+              Official Evaluation Board
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            {[
+              { name: 'Anteneh Yimmam', role: 'Hackathon Judge' },
+              { name: 'Yonatan Berihun', role: 'Hackathon Judge' },
+              { name: 'Lielina Fekadu', role: 'Hackathon Judge' },
+            ].map((judge) => {
+              const initials = judge.name
+                .split(' ')
+                .map((n) => n[0])
+                .join('')
+                .slice(0, 2)
+
+              return (
+                <div
+                  key={judge.name}
+                  className="border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-sm hover:border-amber-500/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-amber-500/5 p-4 rounded-xl transition-all duration-300 space-y-2.5 flex flex-col justify-between"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-amber-950/60 border border-amber-500/40 text-amber-300 font-semibold text-xs flex items-center justify-center shrink-0">
+                      {initials}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-medium text-white text-sm truncate">{judge.name}</h3>
+                      <p className="text-[11px] text-zinc-400 truncate">{judge.role}</p>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-zinc-850/60 flex items-center justify-between text-[11px]">
+                    <span className="text-zinc-500">AIGen Hackathon</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded border bg-amber-950/40 text-amber-300 border-amber-800/40">
+                      Judge
+                    </span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
         {/* Organizers & Collaborators Section */}
         <section className="space-y-6 pt-2">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 pb-3 border-b border-zinc-800/80">
