@@ -57,3 +57,14 @@ body {
   width: max-content;
   animation: marquee 28s linear infinite;
 }
+
+/* Bright Light Mode */
+html.light {
+  filter: invert(0.95) hue-rotate(180deg);
+  background-color: #ffffff;
+}
+
+html.light img,
+html.light video {
+  filter: invert(1) hue-rotate(180deg);
+}

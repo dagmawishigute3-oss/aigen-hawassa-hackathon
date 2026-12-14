@@ -7,9 +7,16 @@ import { usePathname } from 'next/navigation'
 
 export default function Navbar() {
   const [user, setUser] = useState<any>(null)
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const pathname = usePathname()
 
   useEffect(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('aigen_theme') : null
+    if (saved === 'light') {
+      setTheme('light')
+      document.documentElement.classList.add('light')
+    }
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null)
     })
@@ -22,6 +29,17 @@ export default function Navbar() {
 
     return () => subscription.unsubscribe()
   }, [])
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    localStorage.setItem('aigen_theme', next)
+    if (next === 'light') {
+      document.documentElement.classList.add('light')
+    } else {
+      document.documentElement.classList.remove('light')
+    }
+  }
 
   const handleSignOut = async () => {
     await supabase.auth.signOut()
@@ -77,8 +95,17 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Auth / Profile */}
+        {/* Auth / Profile + Theme Toggle */}
         <div className="flex items-center gap-2.5 text-xs">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle light/dark mode"
+            title={theme === 'dark' ? 'Switch to Bright Light Mode' : 'Switch to Dark Mode'}
+            className="px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors text-xs"
+          >
+            {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+          </button>
           {user ? (
             <div className="flex items-center gap-3 pl-3 border-l border-zinc-800">
               <span className="text-zinc-400 font-mono text-[11px] hidden sm:inline-block max-w-[140px] truncate">
