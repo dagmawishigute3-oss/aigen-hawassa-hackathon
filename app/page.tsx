@@ -416,7 +416,7 @@ export default function Home() {
                   </h3>
                 </div>
                 <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
-                  Official community supporter.
+                  Tech &amp; innovation community supporter.
                 </p>
               </div>
             </div>
@@ -497,11 +497,22 @@ export default function Home() {
               Loading countdown deadline...
             </div>
           ) : !deadlineDate ? (
-            <div className="py-6 border border-zinc-850 bg-zinc-950/60 rounded-lg text-center space-y-1">
-              <span className="text-sm font-medium text-zinc-300">Countdown Pending</span>
-              <p className="text-xs text-zinc-500">
-                The official submission deadline will be set and announced shortly by the organizers.
-              </p>
+            <div className="py-5 px-4 border border-zinc-850 bg-zinc-950/70 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="text-center sm:text-left space-y-1">
+                <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Registration Open • Official Kickoff Soon
+                </div>
+                <p className="text-xs text-zinc-400">
+                  Create your solo builder account now. The live countdown will start as soon as organizers lock the kickoff time.
+                </p>
+              </div>
+              <Link
+                href="/auth"
+                className="shrink-0 bg-zinc-100 hover:bg-white text-zinc-950 px-4 py-2 rounded-lg text-xs font-semibold transition-colors"
+              >
+                Register Now →
+              </Link>
             </div>
           ) : (
             <div className="grid grid-cols-4 gap-2.5 sm:gap-3 text-center">
@@ -821,9 +832,12 @@ export default function Home() {
             />
             <span className="text-zinc-400 font-medium">AI Generation Club</span>
             <span className="text-zinc-600">•</span>
-            <span>Hawassa, Ethiopia</span>
+            <span>Hawassa, Ethiopia • © 2026</span>
           </div>
           <div className="flex items-center gap-4 text-zinc-400">
+            <Link href="/auth" className="hover:text-white transition-colors">
+              Register
+            </Link>
             <Link href="/submissions" className="hover:text-white transition-colors">
               Projects
             </Link>
