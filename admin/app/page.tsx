@@ -65,7 +65,11 @@ const SEED_ORGANIZERS: Omit<TeamMember, 'id'>[] = [
 ]
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<'evaluations' | 'announcements' | 'team' | 'settings' | 'security'>('evaluations')
+  const [activeTab, setActiveTab] = useState<'evaluations' | 'participants' | 'announcements' | 'team' | 'settings' | 'security'>('evaluations')
+
+  const [participants, setParticipants] = useState<any[]>([])
+  const [loadingParticipants, setLoadingParticipants] = useState(false)
+  const [participantsError, setParticipantsError] = useState<string | null>(null)
 
   const [submissions, setSubmissions] = useState<Submission[]>([])
   const [loading, setLoading] = useState(true)
@@ -153,9 +157,30 @@ export default function AdminDashboardPage() {
     fetchDeadline()
     fetchSchedule()
     fetchPasskeys()
+    fetchParticipants()
   }, [])
 
-    async function fetchPasskeys() {
+    async function fetchParticipants() {
+    setLoadingParticipants(true)
+    setParticipantsError(null)
+    try {
+      const { data, error } = await supabase
+        .from('participants')
+        .select('*')
+        .order('last_seen_at', { ascending: false })
+      if (error) {
+        setParticipantsError(error.message)
+      } else if (data) {
+        setParticipants(data)
+      }
+    } catch (e: any) {
+      setParticipantsError(e.message)
+    } finally {
+      setLoadingParticipants(false)
+    }
+  }
+
+  async function fetchPasskeys() {
     try {
       const [adminRes, judgeRes] = await Promise.all([
         supabase.from('event_settings').select('value').eq('key', 'admin_passkey').maybeSingle(),
@@ -900,6 +925,16 @@ async function fetchSchedule() {
 
           {userRole === 'admin' && (
             <>
+              <button
+                onClick={() => setActiveTab('participants')}
+                className={`py-2.5 px-4 font-medium border-b-2 transition-colors ${
+                  activeTab === 'participants'
+                    ? 'border-emerald-400 text-white'
+                    : 'border-transparent text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                Registered ({participants.length})
+              </button>
               <button
                 onClick={() => setActiveTab('announcements')}
                 className={`py-2.5 px-4 font-medium border-b-2 transition-colors ${
@@ -1718,6 +1753,89 @@ async function fetchSchedule() {
                   )}
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: REGISTERED PARTICIPANTS */}
+        {activeTab === 'participants' && (
+          <div className="space-y-6 text-xs">
+            <div className="border border-zinc-800/80 bg-zinc-950 p-6 rounded-xl space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-850 pb-4">
+                <div>
+                  <h2 className="text-base font-bold text-white">Registered Participants</h2>
+                  <p className="text-zinc-400 text-xs mt-0.5">
+                    Live list of builders who have signed up or logged in via Email or Google.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={fetchParticipants}
+                  className="px-3 py-1.5 rounded-md border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
+                >
+                  Refresh
+                </button>
+              </div>
+
+              {participantsError ? (
+                <div className="p-4 rounded-lg border border-amber-800/60 bg-amber-950/20 text-amber-200 space-y-2">
+                  <div className="font-semibold">Create the `participants` table in Supabase SQL Editor:</div>
+                  <pre className="p-3 bg-black/70 rounded text-[11px] font-mono overflow-x-auto text-emerald-300">
+{`create table if not exists participants (
+  id uuid primary key,
+  email text not null,
+  provider text default 'email',
+  last_seen_at timestamptz default now()
+);
+alter table participants enable row level security;
+create policy "Public read/write participants" on participants for all using (true) with check (true);`}
+                  </pre>
+                </div>
+              ) : loadingParticipants ? (
+                <div className="py-8 text-center text-zinc-500">Loading registered builders...</div>
+              ) : participants.length === 0 ? (
+                <div className="py-8 text-center text-zinc-500">
+                  No participants recorded yet. New sign-ups will appear here automatically.
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-zinc-800 text-zinc-400 text-[11px] uppercase font-mono">
+                        <th className="py-2.5 px-3">Email</th>
+                        <th className="py-2.5 px-3">Method</th>
+                        <th className="py-2.5 px-3">Submission</th>
+                        <th className="py-2.5 px-3">Last Active</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-zinc-900">
+                      {participants.map((p) => {
+                        const hasSub = submissions.some((s) => s.user_id === p.id)
+                        return (
+                          <tr key={p.id} className="hover:bg-zinc-900/40">
+                            <td className="py-2.5 px-3 text-white font-medium">{p.email}</td>
+                            <td className="py-2.5 px-3">
+                              <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 font-mono text-[10px]">
+                                {p.provider || 'email'}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-3">
+                              {hasSub ? (
+                                <span className="text-emerald-400 font-mono text-[11px]">✓ Submitted</span>
+                              ) : (
+                                <span className="text-zinc-500 font-mono text-[11px]">Registered only</span>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-3 text-zinc-400">
+                              {p.last_seen_at ? new Date(p.last_seen_at).toLocaleString() : '—'}
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </div>
         )}

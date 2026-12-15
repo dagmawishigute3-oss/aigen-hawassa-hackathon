@@ -17,14 +17,30 @@ export default function Navbar() {
       document.documentElement.classList.add('light')
     }
 
+    const syncParticipant = async (u: any) => {
+      if (!u?.id || !u?.email) return
+      try {
+        await supabase.from('participants').upsert({
+          id: u.id,
+          email: u.email,
+          provider: u.app_metadata?.provider || 'email',
+          last_seen_at: new Date().toISOString(),
+        })
+      } catch {
+        // Ignore if participants table is not yet created
+      }
+    }
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null)
+      if (session?.user) syncParticipant(session.user)
     })
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null)
+      if (session?.user) syncParticipant(session.user)
     })
 
     return () => subscription.unsubscribe()
