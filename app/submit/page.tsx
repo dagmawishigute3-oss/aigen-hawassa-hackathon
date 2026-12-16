@@ -472,7 +472,7 @@ Day 3 (Polish & Testing):
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block font-medium text-zinc-300 mb-1.5">
-                  Code Repository URL <span className="text-zinc-500">*</span>
+                  Code Repository URL <span className="text-zinc-500 font-normal">(optional)</span>
                 </label>
                 <input
                   type="url"
@@ -480,7 +480,6 @@ Day 3 (Polish & Testing):
                   onChange={(e) => setRepo(e.target.value)}
                   className="w-full bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
                   placeholder="https://github.com/..."
-                  required
                 />
               </div>
 
