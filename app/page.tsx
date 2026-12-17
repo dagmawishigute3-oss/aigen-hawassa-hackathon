@@ -49,7 +49,7 @@ export default function Home() {
 
   const projectSparks = [
     'AI Amharic/Sidama voice assistant for local clinics',
-    'Smart Lake Hawassa water & agri-sensor dashboard',
+    'Smart Ethiopian lake & agri-sensor dashboard',
     'AI study copilot for Ethiopian high schoolers',
     'Instant receipt & inventory tracker for local shops',
   ]
@@ -239,7 +239,7 @@ export default function Home() {
     },
     {
       q: 'How will projects be evaluated?',
-      a: 'Judges assess five areas: Innovation, AI Integration, Technical Execution, Local Impact in Hawassa, and Presentation quality (10 points each, 50 points total).',
+      a: 'Judges assess five areas: Innovation, AI Integration, Technical Execution, Local Impact in Ethiopia, and Presentation quality (10 points each, 50 points total).',
     },
     {
       q: 'Who owns my project code and idea?',
@@ -260,7 +260,7 @@ export default function Home() {
               <span className="text-zinc-600">•</span>
               <span>SOLO BUILDERS</span>
               <span className="text-zinc-600">•</span>
-              <span>HAWASSA, ETHIOPIA</span>
+              <span>ETHIOPIA • NATIONWIDE</span>
               <span className="text-zinc-600">•</span>
               <span>POWERED BY AI GENERATION CLUB</span>
               <span className="text-zinc-600">•</span>
@@ -302,7 +302,7 @@ export default function Home() {
             </h1>
 
             <p className="text-sm sm:text-base text-zinc-400 max-w-xl leading-relaxed">
-              A 5-day solo online hackathon by <strong className="text-zinc-200 font-medium">AI Generation Club</strong>. Ship a working prototype for Hawassa.
+              A 5-day solo online hackathon by <strong className="text-zinc-200 font-medium">AI Generation Club</strong>. Ship a working prototype for Ethiopia.
             </p>
           </div>
           
@@ -666,7 +666,7 @@ export default function Home() {
                   'Compete solo — create your own account, build your prototype independently, and submit under your name.',
                   '5 full days to ideate, code, test, and deploy from anywhere. Edit your submission anytime until the deadline.',
                   'Use Gemini, Claude, Cursor, ChatGPT, or v0 to build faster. Share your 5-day prompt journey when submitting.',
-                  'Build for Hawassa: agriculture, education, health clinic tools, fintech, or local commerce.',
+                  'Build for Ethiopia: agriculture, education, health clinic tools, fintech, or local commerce.',
                 ][activeGuideline]}
               </p>
             </div>
@@ -686,7 +686,7 @@ export default function Home() {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               <h2 className="text-base font-semibold text-white">Event Schedule</h2>
             </div>
-            <span className="text-xs text-zinc-500 font-mono">100% Online • Hawassa</span>
+            <span className="text-xs text-zinc-500 font-mono">100% Online • Ethiopia</span>
           </div>
 
           {loadingSchedule ? (
@@ -727,7 +727,7 @@ export default function Home() {
                   </span>
                   <p className="text-zinc-300 mt-1">
                     {[
-                      'Pick a real Hawassa problem, scope your MVP, and log your Day 1 AI prompts.',
+                      'Pick a real Ethiopian community problem, scope your MVP, and log your Day 1 AI prompts.',
                       'Design your core UI & data flow. Connect your stack and start rapid prototyping.',
                       'Accelerate full-stack features with Gemini, Claude, Cursor, or v0.',
                       'Test edge cases, deploy your live demo URL, and refine your README.',
@@ -821,7 +821,7 @@ export default function Home() {
               </p>
             </div>
             <span className="text-[11px] text-zinc-500 font-mono">
-              AI Generation Club • Hawassa
+              AI Generation Club • Ethiopia
             </span>
           </div>
 
@@ -913,7 +913,7 @@ export default function Home() {
             />
             <span className="text-zinc-400 font-medium">AI Generation Club</span>
             <span className="text-zinc-600">•</span>
-            <span>Hawassa, Ethiopia • © 2026</span>
+            <span>Ethiopia • © 2026</span>
           </div>
           <div className="flex items-center gap-4 text-zinc-400">
             <Link href="/auth" className="hover:text-white transition-colors">

@@ -725,7 +725,7 @@ async function fetchSchedule() {
       'Innovation (/10)',
       'AI Tooling (/10)',
       'Technical Execution (/10)',
-      'Hawassa Impact (/10)',
+      'Ethiopian Impact (/10)',
       'Presentation (/10)',
       'Total Score (/50)',
       'AI Tools',
@@ -760,7 +760,7 @@ async function fetchSchedule() {
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement('a')
     link.setAttribute('href', encodedUri)
-    link.setAttribute('download', `hawassa_hackathon_scores_${new Date().toISOString().slice(0, 10)}.csv`)
+    link.setAttribute('download', `aigen_ethiopia_hackathon_scores_${new Date().toISOString().slice(0, 10)}.csv`)
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -1410,7 +1410,7 @@ async function fetchSchedule() {
                     type="text"
                     value={memberOrg}
                     onChange={(e) => setMemberOrg(e.target.value)}
-                    placeholder="e.g. AI Generation Club, Hawassa University"
+                    placeholder="e.g. AI Generation Club, Ethiopian Universities"
                     className="w-full bg-zinc-900 border border-zinc-800 p-2.5 text-white rounded-md focus:border-zinc-500 text-xs"
                   />
                 </div>
@@ -1526,7 +1526,7 @@ async function fetchSchedule() {
                       required
                     />
                     <span className="text-[11px] text-zinc-500 block mt-1">
-                      Hawassa Local Time
+                      Ethiopia Local Time (EAT)
                     </span>
                   </div>
 
@@ -2088,7 +2088,7 @@ create policy "Public read/write participants" on participants for all using (tr
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-zinc-300 font-medium">4. Hawassa Community Impact</label>
+                    <label className="text-zinc-300 font-medium">4. Ethiopian Community Impact</label>
                     <span className="text-white font-medium">{impact} / 10</span>
                   </div>
                   <input

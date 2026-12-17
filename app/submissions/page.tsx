@@ -76,7 +76,7 @@ export default function SubmissionsPage() {
               Submitted Projects
             </h1>
             <p className="text-xs text-zinc-400 mt-1">
-              Browse prototypes and AI prompting journeys built by high school teams across Hawassa.
+              Browse prototypes and AI prompting journeys built by student builders across Ethiopia.
             </p>
           </div>
           <Link

@@ -372,7 +372,7 @@ export default function SubmitPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="w-full bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
-                placeholder="e.g. Hawassa Crop AI"
+                placeholder="e.g. Ethio Crop AI"
                 required
               />
             </div>
@@ -386,7 +386,7 @@ export default function SubmitPage() {
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
                 className="w-full bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
-                placeholder="Briefly describe what your prototype does and the problem it addresses in Hawassa..."
+                placeholder="Briefly describe what your prototype does and the problem it addresses in Ethiopia..."
                 required
               />
             </div>

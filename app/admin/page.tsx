@@ -315,7 +315,7 @@ export default function AdminPage() {
       '1. Innovation (/10)',
       '2. AI Tooling (/10)',
       '3. Tech Execution (/10)',
-      '4. Hawassa Impact (/10)',
+      '4. Ethiopian Impact (/10)',
       '5. Presentation (/10)',
       'Total Score (/50)',
       'Repository',
@@ -346,7 +346,7 @@ export default function AdminPage() {
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement('a')
     link.setAttribute('href', encodedUri)
-    link.setAttribute('download', `hawassa_hackathon_5matrix_scores_${new Date().toISOString().slice(0, 10)}.csv`)
+    link.setAttribute('download', `aigen_ethiopia_hackathon_5matrix_scores_${new Date().toISOString().slice(0, 10)}.csv`)
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -946,7 +946,7 @@ export default function AdminPage() {
                 {/* 4. Hawassa Impact */}
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-zinc-300 font-bold uppercase">4. Hawassa Community Impact</label>
+                    <label className="text-zinc-300 font-bold uppercase">4. Ethiopian Community Impact</label>
                     <span className="text-purple-400 font-bold text-sm">{impact} / 10</span>
                   </div>
                   <input
@@ -957,7 +957,7 @@ export default function AdminPage() {
                     onChange={(e) => setImpact(Number(e.target.value))}
                     className="w-full accent-purple-500 cursor-pointer"
                   />
-                  <span className="text-[10px] text-zinc-500">Practical viability for local challenges in Hawassa</span>
+                  <span className="text-[10px] text-zinc-500">Practical viability for local challenges in Ethiopia</span>
                 </div>
 
                 {/* 5. Presentation & Demo */}
