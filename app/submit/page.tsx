@@ -157,6 +157,12 @@ export default function SubmitPage() {
     setSubmitting(true)
     setError(null)
 
+    const normalizeUrl = (u: string) => {
+      const trimmed = u.trim()
+      if (!trimmed) return ''
+      return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`
+    }
+
     const payload: any = {
       user_id: user.id,
       title,
@@ -165,8 +171,8 @@ export default function SubmitPage() {
       description,
       ai_tools: aiTools,
       prompt_summary: promptSummary || null,
-      repo: repo || null,
-      demo_url: demoUrl,
+      repo: repo.trim() ? normalizeUrl(repo) : null,
+      demo_url: normalizeUrl(demoUrl),
       status: 'pending',
     }
 
@@ -478,7 +484,7 @@ Day 3 (Polish & Testing):
                   Code Repository URL <span className="text-zinc-500 font-normal">(optional)</span>
                 </label>
                 <input
-                  type="url"
+                  type="text"
                   value={repo}
                   onChange={(e) => setRepo(e.target.value)}
                   className="w-full bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
@@ -491,7 +497,7 @@ Day 3 (Polish & Testing):
                   Live Demo / App Link <span className="text-zinc-500">*</span>
                 </label>
                 <input
-                  type="url"
+                  type="text"
                   value={demoUrl}
                   onChange={(e) => setDemoUrl(e.target.value)}
                   className="w-full bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
