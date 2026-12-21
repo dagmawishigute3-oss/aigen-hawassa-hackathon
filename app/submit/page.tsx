@@ -142,7 +142,10 @@ export default function SubmitPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!title || !repo || !team || !user) return
+    if (!title || !demoUrl || !team || !user) {
+      setError('Please fill in all required fields including your Live Demo URL.')
+      return
+    }
 
     // Enforce deadline lock
     if (deadlineDate && Date.now() > new Date(deadlineDate).getTime()) {
@@ -162,8 +165,8 @@ export default function SubmitPage() {
       description,
       ai_tools: aiTools,
       prompt_summary: promptSummary || null,
-      repo,
-      demo_url: demoUrl || null,
+      repo: repo || null,
+      demo_url: demoUrl,
       status: 'pending',
     }
 
@@ -485,14 +488,15 @@ Day 3 (Polish & Testing):
 
               <div>
                 <label className="block font-medium text-zinc-300 mb-1.5">
-                  Live Demo URL <span className="text-zinc-500 font-normal">(optional)</span>
+                  Live Demo / App Link <span className="text-zinc-500">*</span>
                 </label>
                 <input
                   type="url"
                   value={demoUrl}
                   onChange={(e) => setDemoUrl(e.target.value)}
                   className="w-full bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
-                  placeholder="https://demo.app or YouTube"
+                  placeholder="https://demo.app, Google Drive APK, or YouTube"
+                  required
                 />
               </div>
             </div>
