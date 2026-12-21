@@ -171,7 +171,7 @@ export default function SubmitPage() {
       description,
       ai_tools: aiTools,
       prompt_summary: promptSummary || null,
-      repo: repo.trim() ? normalizeUrl(repo) : null,
+      repo: repo.trim() ? normalizeUrl(repo) : '',
       demo_url: normalizeUrl(demoUrl),
       status: 'pending',
     }
