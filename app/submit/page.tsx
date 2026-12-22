@@ -42,7 +42,7 @@ export default function SubmitPage() {
   const [aiTools, setAiTools] = useState('')
   const [promptSummary, setPromptSummary] = useState('')
   const [repo, setRepo] = useState('')
-  const [demoUrl, setDemoUrl] = useState('')
+  const [demoLinks, setDemoLinks] = useState<string[]>([''])
 
   // Deadline state
   const [deadlineDate, setDeadlineDate] = useState<string | null>(null)
@@ -105,7 +105,11 @@ export default function SubmitPage() {
           setAiTools(existingSub.ai_tools || '')
           setPromptSummary(existingSub.prompt_summary || '')
           setRepo(existingSub.repo || '')
-          setDemoUrl(existingSub.demo_url || '')
+          const parsedLinks = (existingSub.demo_url || '')
+            .split('\n')
+            .map((s: string) => s.trim())
+            .filter(Boolean)
+          setDemoLinks(parsedLinks.length > 0 ? parsedLinks : [''])
         } else {
           // Preload default name from user email
           if (!team && currentUser.email) {
@@ -142,8 +146,9 @@ export default function SubmitPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!title || !demoUrl || !team || !user) {
-      setError('Please fill in all required fields including your Live Demo URL.')
+    const validDemos = demoLinks.map((l) => l.trim()).filter(Boolean)
+    if (!title || validDemos.length === 0 || !team || !user) {
+      setError('Please fill in all required fields including at least one Live Demo / App Link.')
       return
     }
 
@@ -172,7 +177,7 @@ export default function SubmitPage() {
       ai_tools: aiTools,
       prompt_summary: promptSummary || null,
       repo: repo.trim() ? normalizeUrl(repo) : '',
-      demo_url: normalizeUrl(demoUrl),
+      demo_url: validDemos.map(normalizeUrl).join('\n'),
       status: 'pending',
     }
 
@@ -322,7 +327,7 @@ export default function SubmitPage() {
                   setDescription('')
                   setAiTools('')
                   setPromptSummary('')
-                  setDemoUrl('')
+                  setDemoLinks([''])
                 }}
                 className="flex-1 border border-zinc-800 text-zinc-300 text-xs py-2.5 rounded-md hover:bg-zinc-900 transition-colors"
               >
@@ -492,18 +497,47 @@ Day 3 (Polish & Testing):
                 />
               </div>
 
-              <div>
-                <label className="block font-medium text-zinc-300 mb-1.5">
-                  Live Demo / App Link <span className="text-zinc-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={demoUrl}
-                  onChange={(e) => setDemoUrl(e.target.value)}
-                  className="w-full bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
-                  placeholder="https://demo.app, Google Drive APK, or YouTube"
-                  required
-                />
+              <div className="sm:col-span-2 space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="block font-medium text-zinc-300">
+                    Live Demo / App Links <span className="text-zinc-500">*</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setDemoLinks((prev) => [...prev, ''])}
+                    className="text-[11px] text-emerald-400 hover:text-emerald-300 font-medium"
+                  >
+                    + Add another link
+                  </button>
+                </div>
+                <div className="space-y-2">
+                  {demoLinks.map((link, idx) => (
+                    <div key={idx} className="flex gap-2">
+                      <input
+                        type="text"
+                        value={link}
+                        onChange={(e) => {
+                          const next = [...demoLinks]
+                          next[idx] = e.target.value
+                          setDemoLinks(next)
+                        }}
+                        className="flex-1 bg-zinc-900/60 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
+                        placeholder={idx === 0 ? 'https://demo.app, Google Drive APK, or YouTube' : 'Additional demo, video, or website link...'}
+                        required={idx === 0}
+                      />
+                      {demoLinks.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => setDemoLinks((prev) => prev.filter((_, i) => i !== idx))}
+                          className="px-2.5 border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-400 hover:text-red-400 rounded-md text-xs"
+                          title="Remove link"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
