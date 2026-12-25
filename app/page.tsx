@@ -491,6 +491,26 @@ export default function Home() {
                 </p>
               </div>
             </a>
+
+            <div
+              className="group border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm hover:border-emerald-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 p-4 rounded-xl transition-all duration-300 flex items-center gap-3.5"
+            >
+              <div className="w-11 h-11 rounded-xl bg-white border border-zinc-800 overflow-hidden flex items-center justify-center p-1 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/supporters/ktechnologies.jpg" alt="K Technologies logo" className="w-full h-full object-contain" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
+                    K Technologies
+                  </h3>
+                  <span className="text-[10px] text-zinc-400 font-mono shrink-0">Laptops</span>
+                </div>
+                <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
+                  Affordable laptops for builders (by Kiosk).
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
