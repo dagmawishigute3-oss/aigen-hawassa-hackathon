@@ -378,7 +378,7 @@ export default function Home() {
             <span className="text-[11px] text-zinc-500 font-mono">Official Partners</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <a
               href="https://negusconsultants.com"
               target="_blank"
@@ -501,9 +501,9 @@ export default function Home() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
-                  <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
-                    K Technologies
-                  </h3>
+                    <h3 className="font-semibold text-white text-sm group-hover:text-emerald-400 transition-colors truncate">
+                      ሊቅ Technologies
+                    </h3>
                   <span className="text-[10px] text-zinc-400 font-mono shrink-0">Laptops</span>
                 </div>
                 <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
