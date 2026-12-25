@@ -43,6 +43,8 @@ export default function SubmitPage() {
   const [promptSummary, setPromptSummary] = useState('')
   const [repo, setRepo] = useState('')
   const [demoLinks, setDemoLinks] = useState<string[]>([''])
+  const [demoLoginId, setDemoLoginId] = useState('')
+  const [demoLoginPass, setDemoLoginPass] = useState('')
 
   // Deadline state
   const [deadlineDate, setDeadlineDate] = useState<string | null>(null)
@@ -101,7 +103,15 @@ export default function SubmitPage() {
           setTitle(existingSub.title || '')
           setTeam(existingSub.team || '')
           setTrack(existingSub.track || TRACKS[0])
-          setDescription(existingSub.description || '')
+          const rawDesc = existingSub.description || ''
+          const credMatch = rawDesc.match(/\n\n\[Judge Test Account\]\nLogin \(Email\/Phone\): (.*)\nPassword: (.*)$/)
+          if (credMatch) {
+            setDescription(rawDesc.replace(credMatch[0], ''))
+            setDemoLoginId(credMatch[1] || '')
+            setDemoLoginPass(credMatch[2] || '')
+          } else {
+            setDescription(rawDesc)
+          }
           setAiTools(existingSub.ai_tools || '')
           setPromptSummary(existingSub.prompt_summary || '')
           setRepo(existingSub.repo || '')
@@ -168,12 +178,17 @@ export default function SubmitPage() {
       return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`
     }
 
+    const fullDescription =
+      demoLoginId.trim() || demoLoginPass.trim()
+        ? `${description.trim()}\n\n[Judge Test Account]\nLogin (Email/Phone): ${demoLoginId.trim() || 'N/A'}\nPassword: ${demoLoginPass.trim() || 'N/A'}`
+        : description
+
     const payload: any = {
       user_id: user.id,
       title,
       team,
       track,
-      description,
+      description: fullDescription,
       ai_tools: aiTools,
       prompt_summary: promptSummary || null,
       repo: repo.trim() ? normalizeUrl(repo) : '',
@@ -328,6 +343,8 @@ export default function SubmitPage() {
                   setAiTools('')
                   setPromptSummary('')
                   setDemoLinks([''])
+                  setDemoLoginId('')
+                  setDemoLoginPass('')
                 }}
                 className="flex-1 border border-zinc-800 text-zinc-300 text-xs py-2.5 rounded-md hover:bg-zinc-900 transition-colors"
               >
@@ -541,6 +558,33 @@ Day 3 (Polish & Testing):
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+
+            <div className="border border-zinc-800/80 bg-zinc-900/30 p-4 rounded-lg space-y-3">
+              <div>
+                <label className="block font-medium text-zinc-200 text-xs">
+                  Judge Test Account <span className="text-zinc-500 font-normal">(totally optional)</span>
+                </label>
+                <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                  Only fill this in if your app requires logging in. Provide a <strong className="text-zinc-200">pre-created email or phone number</strong> and its <strong className="text-zinc-200">password</strong> so judges can test your app immediately without wasting time signing up.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  value={demoLoginId}
+                  onChange={(e) => setDemoLoginId(e.target.value)}
+                  className="w-full bg-zinc-950 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
+                  placeholder="Test email or phone (e.g. +2519...)"
+                />
+                <input
+                  type="text"
+                  value={demoLoginPass}
+                  onChange={(e) => setDemoLoginPass(e.target.value)}
+                  className="w-full bg-zinc-950 border border-zinc-800 p-2.5 text-white text-xs focus:outline-none focus:border-zinc-500 rounded-md"
+                  placeholder="Test account password"
+                />
               </div>
             </div>
 
