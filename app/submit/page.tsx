@@ -510,6 +510,9 @@ Day 3 (Polish & Testing):
                     + Add another link
                   </button>
                 </div>
+                <p className="text-[11px] text-zinc-500">
+                  Building a mobile/desktop app? Add a <strong className="text-zinc-300">1–2 min demo video</strong> (YouTube or Google Drive) and/or a <strong className="text-zinc-300">Google Drive / GitHub Releases APK link</strong> so judges can review it immediately.
+                </p>
                 <div className="space-y-2">
                   {demoLinks.map((link, idx) => (
                     <div key={idx} className="flex gap-2">
