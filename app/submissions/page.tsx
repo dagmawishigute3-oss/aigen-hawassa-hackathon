@@ -52,7 +52,7 @@ export default function SubmissionsPage() {
         !query ||
         sub.title?.toLowerCase().includes(query) ||
         sub.team?.toLowerCase().includes(query) ||
-        sub.description?.toLowerCase().includes(query) ||
+        sub.description?.replace(/\n\n\[Judge Test Account\][\s\S]*$/, '').toLowerCase().includes(query) ||
         sub.ai_tools?.toLowerCase().includes(query) ||
         sub.prompt_summary?.toLowerCase().includes(query) ||
         sub.track?.toLowerCase().includes(query)
@@ -176,7 +176,7 @@ export default function SubmissionsPage() {
 
                     {sub.description && (
                       <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
-                        {sub.description}
+                        {sub.description.replace(/\n\n\[Judge Test Account\][\s\S]*$/, '')}
                       </p>
                     )}
 
