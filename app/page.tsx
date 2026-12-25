@@ -506,13 +506,15 @@ export default function Home() {
             <span className="text-[11px] text-zinc-500 font-mono">Watch • 2026</span>
           </div>
           <div className="border border-zinc-800/80 bg-zinc-950/80 rounded-2xl overflow-hidden shadow-2xl shadow-emerald-500/5">
-            <div className="aspect-video w-full">
-              <iframe
-                src="https://drive.google.com/file/d/1TLN1FkmNCSUEJpo27YdKfNi2aITSnKba/preview"
-                title="AIGen Hackathon Promotional Video"
-                className="w-full h-full border-0"
-                allow="autoplay; fullscreen"
-                allowFullScreen
+            <div className="aspect-video w-full bg-black">
+              <video
+                src="/promo.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                className="w-full h-full object-cover"
               />
             </div>
           </div>
