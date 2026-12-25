@@ -494,6 +494,30 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Official Promotional Video */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-200 font-mono">
+                Official Promo Video
+              </h2>
+            </div>
+            <span className="text-[11px] text-zinc-500 font-mono">Watch • 2026</span>
+          </div>
+          <div className="border border-zinc-800/80 bg-zinc-950/80 rounded-2xl overflow-hidden shadow-2xl shadow-emerald-500/5">
+            <div className="aspect-video w-full">
+              <iframe
+                src="https://drive.google.com/file/d/1TLN1FkmNCSUEJpo27YdKfNi2aITSnKba/preview"
+                title="AIGen Hackathon Promotional Video"
+                className="w-full h-full border-0"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
+
         {/* Countdown Timer */}
         <section className="border border-zinc-800/80 bg-zinc-900/40 p-5 sm:p-6 rounded-xl space-y-4">
           <div className="flex justify-between items-center text-xs text-zinc-400">
