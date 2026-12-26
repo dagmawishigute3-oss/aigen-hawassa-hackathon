@@ -625,16 +625,22 @@ export default function AdminPage() {
                               >
                                 Code Repo ↗
                               </a>
-                              {sub.demo_url && (
-                                <a
-                                  href={sub.demo_url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-[10px] text-emerald-400 hover:text-emerald-300 underline"
-                                >
-                                  Demo ↗
-                                </a>
-                              )}
+                              {sub.demo_url &&
+                                sub.demo_url
+                                  .split(/\r?\n/)
+                                  .map((u) => u.trim())
+                                  .filter(Boolean)
+                                  .map((url, idx, arr) => (
+                                    <a
+                                      key={idx}
+                                      href={url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-[10px] text-emerald-400 hover:text-emerald-300 underline"
+                                    >
+                                      {arr.length > 1 ? `Demo ${idx + 1} ↗` : 'Demo ↗'}
+                                    </a>
+                                  ))}
                             </div>
                           </td>
 

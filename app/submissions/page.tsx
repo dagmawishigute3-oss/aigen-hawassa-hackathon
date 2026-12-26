@@ -224,16 +224,22 @@ export default function SubmissionsPage() {
                         Repository ↗
                       </a>
 
-                      {sub.demo_url && (
-                        <a
-                          href={sub.demo_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-emerald-400 hover:text-emerald-300 underline font-medium"
-                        >
-                          Live Demo ↗
-                        </a>
-                      )}
+                      {sub.demo_url &&
+                        String(sub.demo_url)
+                          .split(/\r?\n/)
+                          .map((u: string) => u.trim())
+                          .filter(Boolean)
+                          .map((url: string, idx: number, arr: string[]) => (
+                            <a
+                              key={idx}
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-emerald-400 hover:text-emerald-300 underline font-medium"
+                            >
+                              {arr.length > 1 ? `Demo ${idx + 1} ↗` : 'Live Demo ↗'}
+                            </a>
+                          ))}
                     </div>
 
                     {currentUser && sub.user_id === currentUser.id && (

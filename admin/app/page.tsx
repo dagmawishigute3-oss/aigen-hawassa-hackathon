@@ -1099,16 +1099,22 @@ async function fetchSchedule() {
                               >
                                 Repository ↗
                               </a>
-                              {sub.demo_url && (
-                                <a
-                                  href={sub.demo_url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-zinc-400 hover:text-white underline"
-                                >
-                                  Demo ↗
-                                </a>
-                              )}
+                              {sub.demo_url &&
+                                sub.demo_url
+                                  .split(/\r?\n/)
+                                  .map((u) => u.trim())
+                                  .filter(Boolean)
+                                  .map((url, idx, arr) => (
+                                    <a
+                                      key={idx}
+                                      href={url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-zinc-400 hover:text-white underline"
+                                    >
+                                      {arr.length > 1 ? `Demo ${idx + 1} ↗` : 'Demo ↗'}
+                                    </a>
+                                  ))}
                             </div>
                           </td>
 
