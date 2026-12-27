@@ -31,7 +31,7 @@ interface ScheduleItem {
 
 const DEFAULT_ORGANIZERS: TeamMember[] = [
   { name: 'Dagmawi Shigute', role: 'Lead Organizer & Technical Director', type: 'organizer' },
-  { name: 'Dereje Gimbo', role: 'Organizing Committee & Mentorship', type: 'organizer' },
+  { name: 'Dereje Ginbo', role: 'Organizing Committee & Mentorship', type: 'organizer' },
   { name: 'Melaku Tamagn', role: 'Organizing Committee & Operations', type: 'organizer' },
   { name: 'Medan Habtamu', role: 'Organizing Committee & Communications', type: 'organizer' },
   { name: 'Befkir Muluneh', role: 'Organizing Committee & Logistics', type: 'organizer' },
@@ -112,7 +112,7 @@ export default function Home() {
         if (!error && data && data.length > 0) {
           const COMMITTEE_ORDER: Record<string, number> = {
             'dagmawi shigute': 1,
-            'dereje gimbo': 2,
+            'dereje ginbo': 2,
             'melaku tamagn': 3,
             'medan habtamu': 4,
             'befkir muluneh': 5,

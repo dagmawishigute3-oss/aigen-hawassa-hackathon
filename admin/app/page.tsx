@@ -58,7 +58,7 @@ interface TeamMember {
 
 const SEED_ORGANIZERS: Omit<TeamMember, 'id'>[] = [
   { name: 'Dagmawi Shigute', role: 'Lead Organizer & Technical Director', type: 'organizer', organization: 'AI Generation Club' },
-  { name: 'Dereje Gimbo', role: 'Organizing Committee & Mentorship', type: 'organizer', organization: 'AI Generation Club' },
+  { name: 'Dereje Ginbo', role: 'Organizing Committee & Mentorship', type: 'organizer', organization: 'AI Generation Club' },
   { name: 'Melaku Tamagn', role: 'Organizing Committee & Operations', type: 'organizer', organization: 'AI Generation Club' },
   { name: 'Medan Habtamu', role: 'Organizing Committee & Communications', type: 'organizer', organization: 'AI Generation Club' },
   { name: 'Befkir Muluneh', role: 'Organizing Committee & Logistics', type: 'organizer', organization: 'AI Generation Club' },
@@ -461,7 +461,7 @@ async function fetchSchedule() {
       if (!error && data && data.length > 0) {
         const COMMITTEE_ORDER: Record<string, number> = {
           'dagmawi shigute': 1,
-          'dereje gimbo': 2,
+          'dereje ginbo': 2,
           'melaku tamagn': 3,
           'medan habtamu': 4,
           'befkir muluneh': 5,
