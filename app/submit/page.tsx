@@ -136,6 +136,20 @@ export default function SubmitPage() {
     initPage()
   }, [router])
 
+  useEffect(() => {
+    if (!deadlineDate) return
+    const check = () => {
+      if (Date.now() > new Date(deadlineDate).getTime()) {
+        setIsLocked(true)
+      } else {
+        setIsLocked(false)
+      }
+    }
+    check()
+    const timer = setInterval(check, 1000)
+    return () => clearInterval(timer)
+  }, [deadlineDate])
+
   const handleToolTagClick = (tool: string) => {
     if (!aiTools) {
       setAiTools(tool)
@@ -162,11 +176,26 @@ export default function SubmitPage() {
       return
     }
 
-    // Enforce deadline lock
-    if (deadlineDate && Date.now() > new Date(deadlineDate).getTime()) {
-      setError('The submission window has closed. Edits are no longer permitted.')
-      setIsLocked(true)
-      return
+    // Enforce live deadline lock directly from Supabase
+    try {
+      const { data: latestDeadline } = await supabase
+        .from('event_settings')
+        .select('value')
+        .eq('key', 'submission_deadline')
+        .maybeSingle()
+
+      const activeDeadline = latestDeadline?.value || deadlineDate
+      if (activeDeadline && Date.now() > new Date(activeDeadline).getTime()) {
+        setError('The submission window has closed. New submissions and edits are no longer permitted.')
+        setIsLocked(true)
+        return
+      }
+    } catch {
+      if (deadlineDate && Date.now() > new Date(deadlineDate).getTime()) {
+        setError('The submission window has closed. New submissions and edits are no longer permitted.')
+        setIsLocked(true)
+        return
+      }
     }
 
     setSubmitting(true)
