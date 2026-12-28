@@ -630,6 +630,27 @@ async function fetchSchedule() {
     setSaveSuccess(false)
   }
 
+  const handleDeleteSubmission = async (id: string, title: string) => {
+    if (!confirm(`Delete "${title}"? Remaining project IDs will automatically re-order.`)) return
+
+    const { data, error } = await supabase
+      .from('submissions')
+      .delete()
+      .eq('id', id)
+      .select()
+
+    if (error) {
+      alert(`Could not delete: ${error.message}`)
+      return
+    }
+    if (!data || data.length === 0) {
+      alert('Delete blocked by Supabase Row Level Security (RLS). Run this in Supabase SQL Editor:\n\ncreate policy "Allow delete submissions" on submissions for delete using (true);')
+      return
+    }
+
+    setSubmissions((prev) => prev.filter((s) => s.id !== id))
+  }
+
   const handleSaveScorecard = async () => {
     if (!activeSub) return
     setSaving(true)
@@ -1198,12 +1219,23 @@ async function fetchSchedule() {
                           </td>
 
                           <td className="p-4 text-right">
-                            <button
-                              onClick={() => openScorecard(sub)}
-                              className="bg-zinc-900 hover:bg-zinc-800 text-white px-3 py-1.5 border border-zinc-800 rounded-md text-xs font-medium transition-colors"
-                            >
-                              {isScored ? 'Edit Score' : 'Score Project'}
-                            </button>
+                            <div className="inline-flex items-center gap-2">
+                              <button
+                                onClick={() => openScorecard(sub)}
+                                className="bg-zinc-900 hover:bg-zinc-800 text-white px-3 py-1.5 border border-zinc-800 rounded-md text-xs font-medium transition-colors"
+                              >
+                                {isScored ? 'Edit Score' : 'Score Project'}
+                              </button>
+                              {userRole === 'admin' && (
+                                <button
+                                  onClick={() => handleDeleteSubmission(sub.id, sub.title)}
+                                  title="Delete incomplete or invalid submission"
+                                  className="px-2.5 py-1.5 text-xs font-medium rounded-md border border-red-900/50 bg-red-950/20 text-red-400 hover:bg-red-950/50 transition-colors"
+                                >
+                                  Delete
+                                </button>
+                              )}
+                            </div>
                           </td>
                         </tr>
                       )
