@@ -577,8 +577,8 @@ async function fetchSchedule() {
     e.preventDefault()
     const trimmed = passkeyInput.trim().toLowerCase()
 
-    let activeAdmin = dynamicAdminPass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_admin_passkey') : '') || (process.env.NEXT_PUBLIC_ADMIN_PASSKEY || 'aigen2026')
-    let activeJudge = dynamicJudgePass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_judge_passkey') : '') || (process.env.NEXT_PUBLIC_JUDGE_PASSKEY || 'judge2026')
+    let activeAdmin = dynamicAdminPass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_admin_passkey') : '') || (process.env.NEXT_PUBLIC_ADMIN_PASSKEY || '')
+    let activeJudge = dynamicJudgePass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_judge_passkey') : '') || (process.env.NEXT_PUBLIC_JUDGE_PASSKEY || '')
 
     try {
       const [aRes, jRes] = await Promise.all([
@@ -1892,7 +1892,7 @@ create policy "Public read/write participants" on participants for all using (tr
                       <span className="text-[10px] text-zinc-500 block">CURRENT ACTIVE PASSKEY</span>
                       <span className="font-mono text-xs text-zinc-200 font-medium">
                         {showAdminPass 
-                          ? (dynamicAdminPass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_admin_passkey') : '') || 'aigen2026') 
+                          ? (dynamicAdminPass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_admin_passkey') : '') || 'Set via env') 
                           : '••••••••••••'}
                       </span>
                     </div>
@@ -1950,7 +1950,7 @@ create policy "Public read/write participants" on participants for all using (tr
                       <span className="text-[10px] text-zinc-500 block">CURRENT ACTIVE PASSKEY</span>
                       <span className="font-mono text-xs text-zinc-200 font-medium">
                         {showJudgePass 
-                          ? (dynamicJudgePass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_judge_passkey') : '') || 'judge2026') 
+                          ? (dynamicJudgePass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_judge_passkey') : '') || 'Set via env') 
                           : '••••••••••••'}
                       </span>
                     </div>

@@ -186,7 +186,7 @@ export default function AdminPage() {
     e.preventDefault()
     const trimmed = passkeyInput.trim().toLowerCase()
 
-    let activeAdmin = dynamicAdminPass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_admin_passkey') : '') || (process.env.NEXT_PUBLIC_ADMIN_PASSKEY || 'aigen2026')
+    let activeAdmin = dynamicAdminPass || (typeof window !== 'undefined' ? localStorage.getItem('aigen_dynamic_admin_passkey') : '') || (process.env.NEXT_PUBLIC_ADMIN_PASSKEY || '')
     try {
       const aRes = await supabase.from('event_settings').select('value').eq('key', 'admin_passkey').maybeSingle()
       if (aRes.data?.value) {
