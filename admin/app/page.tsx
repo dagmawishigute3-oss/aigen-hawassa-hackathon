@@ -766,20 +766,33 @@ async function fetchSchedule() {
     document.body.removeChild(link)
   }
 
+  const projectIdMap = useMemo(() => {
+    const sorted = [...submissions].sort((a, b) =>
+      (a.created_at || '').localeCompare(b.created_at || '')
+    )
+    const map: Record<string, string> = {}
+    sorted.forEach((s, idx) => {
+      map[s.id] = `PRJ-${String(idx + 1).padStart(2, '0')}`
+    })
+    return map
+  }, [submissions])
+
   const filtered = useMemo(() => {
     return submissions.filter((s) => {
       const matchTrack = selectedTrack === 'All' || s.track === selectedTrack
       const matchStatus = selectedStatus === 'All' || s.status === selectedStatus
       const q = search.toLowerCase()
+      const prjId = (projectIdMap[s.id] || '').toLowerCase()
       const matchSearch =
         !q ||
+        prjId.includes(q) ||
         s.title?.toLowerCase().includes(q) ||
         s.team?.toLowerCase().includes(q) ||
         s.track?.toLowerCase().includes(q)
 
       return matchTrack && matchStatus && matchSearch
     })
-  }, [submissions, selectedTrack, selectedStatus, search])
+  }, [submissions, selectedTrack, selectedStatus, search, projectIdMap])
 
   // Statistics
   const reviewedCount = submissions.filter((s) => computeSubTotal(s) > 0).length
@@ -1088,7 +1101,12 @@ async function fetchSchedule() {
                       return (
                         <tr key={sub.id} className="hover:bg-zinc-900/30 transition-colors">
                           <td className="p-4">
-                            <div className="font-medium text-white text-sm">{sub.title}</div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-800/60 shrink-0">
+                                {projectIdMap[sub.id]}
+                              </span>
+                              <div className="font-medium text-white text-sm">{sub.title}</div>
+                            </div>
                             <div className="text-[11px] text-zinc-400 mt-0.5">{sub.team}</div>
                             <div className="flex gap-2.5 mt-1.5 text-[11px]">
                               <a
