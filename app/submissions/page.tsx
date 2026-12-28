@@ -42,6 +42,16 @@ export default function SubmissionsPage() {
     loadData()
   }, [])
 
+  const projectIdMap = useMemo(() => {
+    const map: Record<string, string> = {}
+    ;[...submissions]
+      .sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''))
+      .forEach((s, idx) => {
+        map[s.id] = `PRJ-${String(idx + 1).padStart(2, '0')}`
+      })
+    return map
+  }, [submissions])
+
   const filteredSubmissions = useMemo(() => {
     return submissions.filter((sub) => {
       const matchesTrack =
@@ -170,8 +180,11 @@ export default function SubmissionsPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
-                      {sub.title}
+                    <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight flex items-center gap-2">
+                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-800/60 shrink-0">
+                        {projectIdMap[sub.id]}
+                      </span>
+                      <span>{sub.title}</span>
                     </h2>
 
                     {sub.description && (
