@@ -76,6 +76,7 @@ export default function AdminDashboardPage() {
   const [search, setSearch] = useState('')
   const [selectedTrack, setSelectedTrack] = useState('All')
   const [selectedStatus, setSelectedStatus] = useState('All')
+  const [judgingFilter, setJudgingFilter] = useState<'all' | 'waiting' | 'judged'>('all')
 
   // 5-Matrix Modal State
   const [activeSub, setActiveSub] = useState<Submission | null>(null)
@@ -802,6 +803,11 @@ async function fetchSchedule() {
     return submissions.filter((s) => {
       const matchTrack = selectedTrack === 'All' || s.track === selectedTrack
       const matchStatus = selectedStatus === 'All' || s.status === selectedStatus
+      const isScored = computeSubTotal(s) > 0
+      const matchJudging =
+        judgingFilter === 'all' ||
+        (judgingFilter === 'judged' && isScored) ||
+        (judgingFilter === 'waiting' && !isScored)
       const q = search.toLowerCase()
       const prjId = (projectIdMap[s.id] || '').toLowerCase()
       const matchSearch =
@@ -811,9 +817,9 @@ async function fetchSchedule() {
         s.team?.toLowerCase().includes(q) ||
         s.track?.toLowerCase().includes(q)
 
-      return matchTrack && matchStatus && matchSearch
+      return matchTrack && matchStatus && matchJudging && matchSearch
     })
-  }, [submissions, selectedTrack, selectedStatus, search, projectIdMap])
+  }, [submissions, selectedTrack, selectedStatus, judgingFilter, search, projectIdMap])
 
   // Statistics
   const reviewedCount = submissions.filter((s) => computeSubTotal(s) > 0).length
@@ -1085,6 +1091,16 @@ async function fetchSchedule() {
                   <option value="shortlisted">Shortlisted</option>
                   <option value="winner">Winner 🏆</option>
                 </select>
+
+                <select
+                  value={judgingFilter}
+                  onChange={(e) => setJudgingFilter(e.target.value as 'all' | 'waiting' | 'judged')}
+                  className="bg-zinc-900/60 border border-zinc-800 p-2.5 text-white focus:outline-none focus:border-zinc-500 rounded-md text-xs"
+                >
+                  <option value="all">All Judging ({submissions.length})</option>
+                  <option value="waiting">⏳ Waiting ({submissions.length - reviewedCount})</option>
+                  <option value="judged">✓ Judged ({reviewedCount})</option>
+                </select>
               </div>
             </div>
 
@@ -1122,11 +1138,20 @@ async function fetchSchedule() {
                       return (
                         <tr key={sub.id} className="hover:bg-zinc-900/30 transition-colors">
                           <td className="p-4">
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-800/60 shrink-0">
                                 {projectIdMap[sub.id]}
                               </span>
                               <div className="font-medium text-white text-sm">{sub.title}</div>
+                              {isScored ? (
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-950/50 text-emerald-300 border border-emerald-800/50 shrink-0">
+                                  ✓ Judged
+                                </span>
+                              ) : (
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-950/50 text-amber-300 border border-amber-800/50 shrink-0">
+                                  ⏳ Waiting
+                                </span>
+                              )}
                             </div>
                             <div className="text-[11px] text-zinc-400 mt-0.5">{sub.team}</div>
                             <div className="flex gap-2.5 mt-1.5 text-[11px]">
